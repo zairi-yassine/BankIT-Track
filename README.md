@@ -1,35 +1,43 @@
 # BankIT-Track
 
-## Présentation
-**BankIT-Track** est une application web de **ticketing / suivi des incidents** conçue pour centraliser la création, l’assignation et le traitement des demandes (appelées *dossiers*). 
+Application web de gestion des incidents IT, développée pendant un stage à la **Banque Centrale Populaire (BCP)** à Casablanca (juillet – août 2025).
 
-L’application met à disposition :
-- un espace **Employé** pour déclarer et suivre ses demandes,
-- un espace **Manager** pour superviser et assigner,
-- un espace **Technicien** pour traiter les dossiers,
-- un espace **Admin** (Django Admin) pour administrer les entités.
+BankIT-Track centralise la création, l'assignation et le suivi des incidents IT (appelés *dossiers*) pour quatre profils d'utilisateurs, avec des tableaux de bord adaptés à chaque rôle et des alertes automatiques pour anticiper les échéances.
 
-Le rapport du projet est disponible ici : **[BankITpfa.pdf](BankITpfa.pdf)**
+> Ce dépôt présente le projet (rapport et captures d'écran). Le rapport complet est disponible ici : **[BankITpfa.pdf](BankITpfa.pdf)**.
 
----
+## Contexte
 
-## Fonctionnalités principales
-- Authentification (page de connexion)
-- Création d’un dossier / incident
-- Suivi des dossiers (historique, recherche)
-- Gestion des statuts (ex. Ouvert, En cours, Résolu, Clôturé)
-- Dashboards par rôle (Employé, Manager, Technicien, Admin)
-- Back-office d’administration via **Django Admin**
+Dans un environnement bancaire, les incidents IT doivent être tracés, assignés aux bons techniciens et résolus avant leurs échéances. BankIT-Track répond à ce besoin avec un système de tickets structuré par rôle, plutôt qu'un suivi informel par e-mail ou tableur.
 
----
+## Fonctionnalités
 
-## Captures d’écran
-Les images ci-dessous proviennent du dossier [`Screenshots/`](Screenshots).
+- **Quatre espaces par rôle**
+  - **Employé** : déclarer un incident et suivre l'avancement de ses demandes
+  - **Manager** : superviser l'activité et assigner les dossiers
+  - **Technicien** : traiter les dossiers assignés et mettre à jour leur statut
+  - **Admin** : administrer les entités via Django Admin
+- **Cycle de vie des dossiers** : création, assignation, statuts (ouvert, en cours, résolu, clôturé), historique et recherche
+- **Tableaux de bord par rôle** : vue d'ensemble adaptée à chaque profil
+- **Alertes automatiques (J-30)** : notifications en amont des échéances pour éviter les retards
+- **Reporting** : suivi des incidents et de leurs délais de traitement
+- **Authentification** : accès sécurisé par compte utilisateur
+
+## Stack technique
+
+| Couche | Technologies |
+| :--- | :--- |
+| Backend | Django (architecture MVT), logique métier et gestion des utilisateurs |
+| Base de données | MySQL, via l'ORM Django |
+| Frontend | Interface web Django (dashboards et formulaires par rôle) |
+| Administration | Django Admin |
+
+## Captures d'écran
 
 ### Connexion
 ![Login](Screenshots/login.png)
 
-### Création d’un dossier / incident
+### Création d'un dossier / incident
 ![Créer un dossier](Screenshots/create_folder.png)
 ![Créer un incident](Screenshots/create_incident.png)
 
@@ -49,37 +57,7 @@ Les images ci-dessous proviennent du dossier [`Screenshots/`](Screenshots).
 #### Admin
 ![Dashboard admin](Screenshots/dashboard_admin.png)
 
----
+## Auteur
 
-## Architecture (haut niveau)
-- **Backend** : Django (gestion des utilisateurs, logique métier, tickets/dossiers)
-- **Admin** : Django Admin (gestion des entités)
-- **Frontend** : interface web (dashboards, formulaires, historique)
-- **Base de données** : gérée via Django ORM (selon la configuration)
-
----
-
-## Installation & exécution (à compléter)
-> Le dépôt actuel contient principalement le **rapport PDF** et les **captures d’écran**. 
-> Si tu ajoutes le code source au dépôt (ou si tu me donnes le lien du repo/branche), je complète cette section avec les commandes exactes.
-
-Exemple typique pour un projet Django :
-```bash
-# 1) Créer un venv
-python -m venv .venv
-source .venv/bin/activate  # Linux/macOS
-# .venv\Scripts\activate  # Windows
-
-# 2) Installer les dépendances
-pip install -r requirements.txt
-
-# 3) Migrations
-python manage.py migrate
-
-# 4) Lancer le serveur
-python manage.py runserver
-```
-
----
-
-
+**Yassine Zairi** — Master Data & IA, EMSI Casablanca
+[GitHub](https://github.com/zairi-yassine) · [yassinezairi242@gmail.com](mailto:yassinezairi242@gmail.com)
